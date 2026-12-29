@@ -1,0 +1,91 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ÉLORA Beauty Studio</title>
+<meta name="claude:search" content="Демонстрационный сайт премиального салона красоты ÉLORA: услуги, галерея, отзывы, форма записи, светлая и тёмная тема, 3D-объект.">
+<meta name="description" content="ÉLORA — Luxury Beauty & Wellness Experience.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Manrope:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F0E9;--fg:#1b1412;--card:#fff9;--deep:#241B19;--gold:#C6A36A;--pow:#DCC5BC;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171110;--fg:#F5F0E9;--card:#fff1;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#171110;--fg:#F5F0E9;--card:#fff1;color-scheme:dark}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--fg);font:300 16px/1.7 Manrope,sans-serif;overflow-x:hidden;transition:.5s}
+h1,h2,h3,.logo{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.05}h2{font-size:clamp(2.4rem,6vw,5rem);margin-bottom:32px}h3{font-size:1.8rem}
+a{color:inherit;text-decoration:none}section,footer{padding:100px 6vw}small{letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(18px + env(safe-area-inset-top,0px)) 5vw 18px;transition:.4s}
+nav.s{background:color-mix(in srgb,var(--bg) 75%,transparent);backdrop-filter:blur(16px);padding-bottom:10px}.logo{font-size:1.8rem;letter-spacing:.25em}#menu{display:flex;gap:28px}
+button,.btn{font:500 .75rem Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--gold);background:none;color:inherit;padding:15px 26px;border-radius:50px;cursor:pointer;display:inline-block;transition:transform .2s,background .4s,color .4s}
+.btn:hover,button:hover{background:var(--gold);color:#241B19}.i{padding:8px 13px}#burger{display:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.hero{min-height:100vh;position:relative}h1{font-size:clamp(2.8rem,6.4vw,6.4rem);margin:20px 0}h1 span{display:block;animation:up 1.3s 1.5s both}h1 span+span{animation-delay:1.8s;font-style:italic}
+@keyframes up{from{opacity:0;transform:translateY(60px);filter:blur(10px)}}
+.ph{position:relative;overflow:hidden;border-radius:300px 300px 12px 12px;min-height:480px;background:radial-gradient(circle at 60% 25%,#f3ddd2,transparent 40%),linear-gradient(160deg,var(--pow),#8d6a5c 55%,#241B19);background-size:cover;background-position:center}
+canvas{position:absolute;inset:0;width:100%!important;height:100%!important}.float{position:absolute;bottom:30px;left:-10px;padding:12px 22px;background:var(--card);backdrop-filter:blur(14px);border-radius:40px;animation:fl 5s ease-in-out infinite alternate}@keyframes fl{to{transform:translateY(-18px)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+.srv{height:380px;border-radius:200px 200px 10px 10px;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;cursor:pointer;background-size:cover;transition:.6s}.srv:hover{transform:translateY(-12px);border-radius:10px;box-shadow:0 30px 50px #0005}
+.dark{background:var(--deep);color:#F5F0E9}.par{min-height:90vh;display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 30% 40%,#c6a36a66,transparent 35%),radial-gradient(circle at 75% 70%,#dcc5bc55,transparent 40%),#241B19;background-attachment:fixed;color:#F5F0E9}.par h2{font-size:clamp(3rem,11vw,10rem);font-style:italic}
+.mas{columns:3 220px;gap:16px}.mas div{margin-bottom:16px;break-inside:avoid;border-radius:12px;cursor:zoom-in;background-size:cover;transition:.5s}.mas div:hover{filter:brightness(1.15);transform:scale(.97)}
+.num{font:300 4rem 'Cormorant Garamond',serif;color:var(--gold)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--card);padding:28px;border-radius:24px}input,select{width:100%;min-width:0;font:16px Manrope,sans-serif;padding:14px;background:var(--bg);color:var(--fg);border:1px solid #c6a36a66;border-radius:10px}.w{grid-column:1/-1}
+.rv{opacity:0;transform:translateY(50px);transition:1s}.rv.on{opacity:1;transform:none}
+#fab{position:fixed;right:18px;bottom:0;margin-bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:19;background:var(--deep);color:#F5F0E9}
+#load{position:fixed;inset:0;z-index:50;background:#241B19;color:#C6A36A;display:grid;place-content:center;font-size:3.5rem;animation:out .8s 1.4s forwards}#load b{font-weight:300;animation:up 1s both}@keyframes out{to{opacity:0;visibility:hidden}}
+#cur{position:fixed;width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;z-index:60;left:-50px;top:0;translate:-50% -50%;transition:width .3s,height .3s,background .3s}#cur.h{width:64px;height:64px;background:#c6a36a33}
+dialog{margin:auto;border:0;border-radius:24px;padding:32px;width:min(560px,92vw);background:var(--bg);color:var(--fg);animation:open .7s}dialog::backdrop{background:#120c0bdd}@keyframes open{from{clip-path:circle(0)}to{clip-path:circle(100%)}}
+@media(max-width:800px){.two,form{grid-template-columns:1fr}section,footer{padding:80px 20px}.hero{padding-top:110px}.ph{min-height:420px}#burger{display:block}#menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:24px;background:var(--bg)}#menu.o{display:flex}nav .book{display:none}.par{background-attachment:scroll}}
+@media(pointer:coarse){#cur{display:none}}@media(prefers-reduced-motion){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+</style></head><body>
+<div id="load" class="logo"><b>ÉLORA</b></div><div id="cur"></div>
+<nav><a class="logo" href="#home">ÉLORA</a><div id="menu"><a href="#home">Главная</a><a href="#services">Услуги</a><a href="#about">О нас</a><a href="#gallery">Галерея</a><a href="#contacts">Контакты</a></div>
+<span><button class="i" id="theme" aria-label="Сменить тему">◐</button> <a class="btn book" href="#booking">Запись</a> <button class="i" id="burger" aria-label="Меню">☰</button></span></nav>
+<a class="btn" id="fab" href="#booking">Записаться</a>
+
+<section class="hero two" id="home"><div><small>Premium beauty experience</small><h1><span>Beauty is an art.</span><span>We make it timeless.</span></h1><p>Discover a new dimension of beauty, elegance and self-care.</p><p style="margin-top:28px"><a class="btn" href="#booking">Book your experience</a> <a class="btn" href="#services">Услуги</a></p><p style="margin-top:40px;animation:fl 1.5s infinite alternate">↓ листайте</p></div>
+<div style="position:relative"><div class="ph" data-p="hero"><canvas id="c"></canvas></div><div class="float">✦ Luxury &amp; Wellness</div></div></section>
+
+<section class="two rv" id="about"><div class="ph" data-p="about"></div><div><small>О нас</small><h2>Красота без спешки</h2><p>ÉLORA родилась из простой идеи: уход должен быть ритуалом, а не пунктом в списке дел. Тихие кабинеты, мягкий свет и мастера, которые сначала слушают.</p><div class="grid" style="margin-top:30px"><div><span class="num" data-n="9">0</span><br>лет практики</div><div><span class="num" data-n="14">0</span><br>мастеров</div></div></div></section>
+
+<section id="services"><small>Услуги</small><h2>Ритуалы красоты</h2><div class="grid" id="srv"></div></section>
+<div class="par"><small>The experience</small><h2>Slow.<br>Soft. Yours.</h2><p>Аромат нероли, тёплый текстиль и время только для вас.</p></div>
+<section id="gallery"><small>Our work</small><h2>Галерея</h2><div class="mas" id="gal"></div></section>
+
+<section class="dark"><small>Почему мы</small><h2>Детали решают всё</h2><div class="grid rv"><div><h3>Мастера</h3><p>Регулярное обучение и бережная техника.</p></div><div><h3>Косметика</h3><p>Профессиональные премиальные линии.</p></div><div><h3>Подход</h3><p>Диагностика и план ухода именно для вас.</p></div><div><h3>Атмосфера</h3><p>Приватность, тишина и комфорт.</p></div></div></section>
+
+<section class="rv" style="text-align:center"><small>Отзывы · демо</small><div style="color:var(--gold);font-size:1.4rem">★★★★★</div><h3 id="q" style="max-width:700px;margin:20px auto;min-height:110px;transition:.5s"></h3></section>
+
+<section class="two" id="booking"><div><small>Booking</small><h2>Ваше время</h2><p>Выберите ритуал, мастера и удобный час.</p></div>
+<form id="f"><select id="s" class="w" required aria-label="Услуга"></select><select class="w" aria-label="Мастер"><option>Любой мастер</option><option>Анна</option><option>София</option><option>Мария</option></select><input type="date" id="d" required aria-label="Дата"><select aria-label="Время"><option>10:00</option><option>12:30</option><option>15:00</option><option>18:30</option></select><input placeholder="Имя" required><input type="tel" placeholder="Телефон" pattern="[0-9+() \-]{6,}" required><button class="w">Отправить заявку</button><p class="w" id="ok" role="status"></p></form></section>
+
+<section><small>Instagram</small><h2>@elora.studio</h2><div class="grid" id="ig"></div><p style="margin-top:24px"><a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener">Открыть Instagram</a></p></section>
+
+<footer class="dark" id="contacts" style="min-height:100vh"><small>Контакты</small><h2>Приходите<br>в гости</h2><div class="grid"><div><h3>Адрес</h3><p>ул. Примерная, 12<br>(демо-адрес)</p></div><div><h3>Связь</h3><p><a href="tel:+000000000">+00 000 000 000</a><br><a href="mailto:hello@elora.example">hello@elora.example</a></p></div><div><h3>График</h3><p>Пн–Сб 10:00–21:00<br>Вс 11:00–18:00</p></div><div><h3>Соцсети</h3><p><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></p></div></div><p style="margin-top:60px"><a href="#home">Наверх ↑</a> · <a href="#services">Услуги</a> · <a href="#booking">Запись</a><br>© ÉLORA Beauty Studio. Демонстрационный проект.</p></footer>
+<dialog id="m"></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// Сюда вставьте свои фото (data: URI или файл рядом при локальном запуске)
+const PHOTOS={hero:'',about:''};
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),R=document.documentElement;
+$$('[data-p]').forEach(e=>{const u=PHOTOS[e.dataset.p];if(u)e.style.backgroundImage=`url("${u}")`});
+const g=(a,b)=>`radial-gradient(circle at 70% 20%,${a},transparent 55%),linear-gradient(165deg,${b},#241B19)`;
+const C=[['#f1d9cd','#a77f70'],['#e5cb9b','#8a6a45'],['#e8cfd0','#8f5e62'],['#cbb7a6','#5d463c'],['#f4eadf','#a89384'],['#d9b8a4','#6f4b3f']];
+[['Уход за лицом','90 €','Очищение, увлажнение и сияние кожи.'],['Маникюр','45 €','Точная форма и стойкое покрытие.'],['Педикюр','60 €','Уход и лёгкость для ваших стоп.'],['Волосы','75 €','Стрижка, окрашивание, восстановление.'],['Косметология','120 €','Персональные программы после консультации.'],['Массаж','85 €','Глубокое расслабление, 60 минут.']].forEach(([n,p,t],i)=>{
+const e=document.createElement('div');e.className='srv rv';e.tabIndex=0;e.style.background=g(...C[i]);e.innerHTML=`<h3>${n}</h3><p>${t}</p><b>от ${p}</b>`;
+e.onclick=()=>show(`<small>от ${p}</small><h2>${n}</h2><p>${t}</p><br><button id="go">Записаться</button> <button onclick="m.close()">Закрыть</button>`,()=>$('#go').onclick=()=>{m.close();$('#s').value=n;$('#booking').scrollIntoView()});
+e.onkeydown=k=>k.key=='Enter'&&e.click();$('#srv').append(e);$('#s').add(new Option(n,n))});
+const m=$('#m');function show(h,f){m.innerHTML=h;m.showModal();f&&f()}
+[340,230,280,240,360,260].forEach((h,i)=>{const e=document.createElement('div');e.style.cssText=`height:${h}px;background:${g(...C[5-i])}`;e.onclick=()=>show(`<div style="height:70vh;border-radius:14px;background:${g(...C[5-i])}"></div><br><button onclick="m.close()">Закрыть</button>`);$('#gal').append(e)});
+C.slice(0,4).forEach(c=>{const e=document.createElement('a');e.href='https://www.instagram.com/';e.target='_blank';e.style.cssText=`aspect-ratio:1;border-radius:12px;background:${g(...c)}`;$('#ig').append(e)});
+const Q=['«Ушла отдохнувшей, будто после отпуска». — Елена','«Маникюр держится идеально, а атмосфера прекрасна». — Ирина','«Наконец мастер, который действительно слушает». — Дарья'];let k=0;const q=$('#q');q.textContent=Q[0];setInterval(()=>{q.style.opacity=0;setTimeout(()=>{q.textContent=Q[++k%3];q.style.opacity=1},500)},5000);
+$('#theme').onclick=()=>{const d=R.dataset.theme?R.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;R.dataset.theme=d?'light':'dark'};
+$('#burger').onclick=()=>$('#menu').classList.toggle('o');$('#menu').onclick=()=>$('#menu').classList.remove('o');
+$('#d').min=new Date().toLocaleDateString('sv');
+$('#f').onsubmit=e=>{e.preventDefault();e.target.reset();$('#ok').textContent='✓ Спасибо! Это демо: заявка никуда не отправлена.'};
+const io=new IntersectionObserver(a=>a.forEach(x=>{if(!x.isIntersecting)return;x.target.classList.add('on');x.target.querySelectorAll('[data-n]').forEach(n=>{let v=0,t=setInterval(()=>{n.textContent=++v;v>=n.dataset.n&&clearInterval(t)},80)});io.unobserve(x.target)}),{threshold:.1});$$('.rv').forEach(e=>io.observe(e));
+let px=0,py=0;addEventListener('pointermove',e=>{px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5;const c=$('#cur');c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';c.classList.toggle('h',!!e.target.closest('a,button,.srv,.mas div'));const h=m.open?m:document.body;c.parentNode!==h&&h.append(c)});
+$$('.btn').forEach(b=>{b.onpointermove=e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.x-r.width/2)*.2}px,${(e.clientY-r.y-r.height/2)*.3}px)`};b.onpointerleave=()=>b.style.transform=''});
+addEventListener('scroll',()=>{$('nav').classList.toggle('s',scrollY>40);$('.hero .ph').style.translate=`0 ${Math.min(scrollY*.08,60)}px`},{passive:true});
+try{const cv=$('#c'),r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true}),S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,50);cam.position.z=8;r.setPixelRatio(Math.min(devicePixelRatio,1.5));
+const mat=new THREE.MeshStandardMaterial({color:0xd8b477,metalness:.75,roughness:.25}),o=new THREE.Mesh(new THREE.TorusKnotGeometry(1.25,.22,160,24),mat),ring=new THREE.Mesh(new THREE.TorusGeometry(2.3,.02,8,100),mat);
+const l=new THREE.DirectionalLight(0xffffff,1.4);l.position.set(3,4,5);S.add(o,ring,l,new THREE.HemisphereLight(0xffe8dc,0x3a2a24,1));
+(function a(t){const w=cv.clientWidth,h=cv.clientHeight;if(scrollY<innerHeight*1.5){r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();o.rotation.set(py*1.5+t/5000,px*2+t/4000,0);ring.rotation.set(1.2+py,t/3000,0);r.render(S,cam)}requestAnimationFrame(a)})(0)}catch(e){}
+</script></body></html>
